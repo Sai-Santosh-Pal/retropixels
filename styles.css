@@ -1,0 +1,14 @@
+/* Pixel Art Maker Custom Styles */
+#pixelGrid {
+  width: max-content;
+  user-select: none;
+}
+#pixelGrid div:hover {
+  outline: 2px solid #e2b714;
+}
+#clearBtn:active {
+  filter: brightness(0.9);
+}
+* {
+  font-family: "Press Start 2P", system-ui;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retropixels</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#323437] text-white font-['Press Start 2P'] flex flex-col items-center justify-center min-h-screen">
+    <h1 class="text-[#e2b714] font-bold text-4xl mb-6">Retropixels</h1>
+    <p class="mb-8">A collection of retro-style pixel art.</p>
+
+    <div class="flex flex-col items-center gap-4">
+        <div class="flex items-center gap-2">
+            <label for="colorPicker" class="text-xs">Color:</label>
+            <input id="colorPicker" type="color" value="#e2b714" class="w-8 h-8 border-2 border-[#e2b714] rounded" />
+            <button id="undoBtn" title="Undo" class="ml-2 p-1 bg-[#e2b714] text-[#323437] rounded flex items-center justify-center" style="width:2.5rem; height:2.5rem">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#323437" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mx-auto">
+                    <path d="M9 14L4 9l5-5" />
+                    <path d="M20 20v-1a7 7 0 0 0-7-7H4" />
+                </svg>
+            </button>
+            <button id="redoBtn" title="Redo" class="ml-2 p-1 bg-[#e2b714] text-[#323437] rounded flex items-center justify-center" style="width:2.5rem; height:2.5rem">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#323437" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mx-auto">
+                    <path d="M15 14l5-5-5-5" />
+                    <path d="M4 20v-1a7 7 0 0 1 7-7h9" />
+                </svg>
+            </button>
+            <button id="eraserBtn" title="Eraser" class="ml-2 p-1 bg-[#e2b714] text-[#323437] rounded flex items-center justify-center" style="width:2.5rem; height:2.5rem">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#323437" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mx-auto">
+                    <rect x="3" y="17" width="13" height="4" rx="2" fill="#e2b714"/>
+                    <path d="M21 11L12.5 19.5a2 2 0 0 1-2.8 0l-3.2-3.2a2 2 0 0 1 0-2.8L15 3a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8z" fill="#e2b714" stroke="#323437"/>
+                </svg>
+            </button>
+            <button id="importImageBtn" class="ml-2 px-2 py-1 bg-[#e2b714] text-[#323437] rounded text-xs font-bold">Import Image</button>
+            <input id="importImageInput" type="file" accept="image/*" class="hidden" />
+            <button id="clearBtn" class="ml-4 px-2 py-1 bg-[#e2b714] text-[#323437] rounded text-xs font-bold">Clear</button>
+            <button id="saveBtn" class="ml-2 px-2 py-1 bg-[#e2b714] text-[#323437] rounded text-xs font-bold">Save</button>
+            <div class="relative inline-block ml-2">
+                <button id="fillRandomBtn" class="px-2 py-1 bg-[#e2b714] text-[#323437] rounded text-xs font-bold">Fill Random</button>
+                <div id="fillRandomOptions" class="hidden absolute left-0 mt-2 bg-[#222] border border-[#e2b714] rounded shadow-lg z-10">
+                    <button id="fillRandomNormalBtn" class="block w-full px-4 py-2 text-xs text-[#e2b714] hover:bg-[#444]">Random</button>
+                    <button id="fillRandomShadeBtn" class="block w-full px-4 py-2 text-xs text-[#e2b714] hover:bg-[#444]">Random from Shade</button>
+                </div>
+            </div>
+            <div class="relative inline-block">
+                <button id="fillEmptyBtn" class="ml-2 px-2 py-1 bg-[#e2b714] text-[#323437] rounded text-xs font-bold">Fill Empty</button>
+                <div id="fillEmptyOptions" class="hidden absolute left-0 mt-2 bg-[#222] border border-[#e2b714] rounded shadow-lg z-10">
+                    <button id="fillEmptyColorBtn" class="block w-full px-4 py-2 text-xs text-[#e2b714] hover:bg-[#444]">With Color</button>
+                    <button id="fillEmptyRandomBtn" class="block w-full px-4 py-2 text-xs text-[#e2b714] hover:bg-[#444]">With Random</button>
+                </div>
+            </div>
+        </div>
+        <div id="pixelGrid" class="grid grid-cols-16 grid-rows-16 gap-[2px] bg-[#222] p-2 rounded shadow-lg"></div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
